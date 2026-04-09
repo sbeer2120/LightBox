@@ -1,0 +1,209 @@
+/* ------------------------------------------------------------
+   GLOBAL PAGE STYLING
+------------------------------------------------------------ */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #111;
+    color: #eee;
+}
+
+#app {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 16px;
+    background: #181818;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.panel {
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    background: #202020;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+/* ------------------------------------------------------------
+   CONTROL ROWS
+------------------------------------------------------------ */
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.control-row label {
+    min-width: 160px;
+    font-size: 14px;
+}
+
+.value-label {
+    min-width: 40px;
+    text-align: right;
+    font-size: 13px;
+    color: #ccc;
+}
+
+/* ------------------------------------------------------------
+   RANGE INPUT RESET + THUMB
+------------------------------------------------------------ */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* Default track for all sliders */
+input[type="range"]::-webkit-slider-runnable-track {
+    background: #444;
+    height: 10px;
+    border-radius: 999px;
+}
+
+input[type="range"]::-moz-range-track {
+    background: #444;
+    height: 10px;
+    border-radius: 999px;
+}
+
+/* WebKit thumb */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    border: 2px solid #000;
+    cursor: pointer;
+    margin-top: -4px;
+}
+
+/* Firefox thumb */
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    border: 2px solid #000;
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------------
+   HUE SLIDER GRADIENT TRACK (specific override)
+------------------------------------------------------------ */
+input[type="range"].hue-slider::-webkit-slider-runnable-track {
+    background: linear-gradient(
+        to right,
+        red,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        magenta,
+        red
+    );
+    height: 10px;
+    border-radius: 999px;
+}
+
+input[type="range"].hue-slider::-moz-range-track {
+    background: linear-gradient(
+        to right,
+        red,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        magenta,
+        red
+    );
+    height: 10px;
+    border-radius: 999px;
+}
+
+/* ------------------------------------------------------------
+   AUDIO SLIDER (animated background)
+------------------------------------------------------------ */
+input[type="range"].audio-slider::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--audio-track, linear-gradient(to right, #000, #00ff66 0%));
+}
+
+input[type="range"].audio-slider::-moz-range-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--audio-track, linear-gradient(to right, #000, #00ff66 0%));
+}
+/* ------------------------------------------------------------
+   LED BLOCKS
+------------------------------------------------------------ */
+#led-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.led-block {
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #252525;
+}
+
+.led-block h3 {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+}
+
+.led-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.led-row label {
+    min-width: 80px;
+    font-size: 12px;
+}
+
+/* ------------------------------------------------------------
+   BUTTONS
+------------------------------------------------------------ */
+button {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: #333;
+    color: #eee;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #444;
+}

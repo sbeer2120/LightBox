@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Light Instrument</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        const NUM_LEDS = {{ num_leds }};
+    </script>
+</head>
+<body>
+<div id="app">
+    <h1>Light Instrument</h1>
+
+    <div class="panel">
+        <h2>Global Controls</h2>
+
+        <div class="control-row">
+            <label for="mode-select">Mode</label>
+            <select id="mode-select">
+                <option value="solid" {% if initial_mode == "solid" %}selected{% endif %}>Solid</option>
+                <option value="off" {% if initial_mode == "off" %}selected{% endif %}>Off</option>
+                <option value="audio_stable" {% if initial_mode == "audio_stable" %}selected{% endif %}>Audio – Stable</option>
+                <option value="audio_dynamic" {% if initial_mode == "audio_dynamic" %}selected{% endif %}>Audio – Dynamic</option>
+            </select>
+        </div>
+
+        <div class="control-row">
+            <label for="global-brightness">Global Brightness</label>
+            <input type="range" id="global-brightness" min="0" max="255" value="{{ global_brightness }}">
+            
+        </div>
+
+        <div class="control-row">
+            <label for="global-hue">Global Hue</label>
+            <input type="range" id="global-hue" min="0" max="359" value="{{ global_hue }}" class="hue-slider">
+           
+        </div>
+
+      	<div class="control-row">
+    		<label for="global-audio-threshold">Audio Threshold</label>
+    		<input type="range" id="global-audio-threshold" min="0" max="255" value="{{ global_audio_threshold }}" class="audio-slider">
+	</div>
+
+	<div class="control-row">
+   		 <label for="audio-gain">Audio Gain</label>
+    		<input type="range" id="audio-gain" min="1" max="200" value="80">
+	</div>
+
+        <div class="control-row">
+            <button id="start-animation">Start Animation</button>
+            <button id="stop-animation">Stop Animation</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Per-LED Controls</h2>
+        <div id="led-container"></div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
